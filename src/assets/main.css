@@ -1,37 +1,97 @@
-@import 'primeicons/primeicons.css';
 @import './base.css';
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-#app {
-  margin: 0 auto;
-  overflow: hidden;
-  font-weight: normal;
-}
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--ep-ink);
+    outline-offset: 3px;
+  }
 
-a,
-.green {
-  text-decoration: none;
-  color: hsla(160, 100%, 37%, 1);
-  transition: 0.4s;
-  padding: 3px;
-}
-
-@media (hover: hover) {
-  a:hover {
-    background-color: hsla(160, 100%, 37%, 0.2);
+  a {
+    color: inherit;
   }
 }
 
-@media (min-width: 1024px) {
-  body {
-    display: flex;
-    place-items: center;
+@layer components {
+  .ep-skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -100%;
+    z-index: 50;
+    padding: 0.625rem 1rem;
+    background-color: var(--ep-ink);
+    color: var(--ep-bg);
+    font-family: var(--ep-font-mono);
+    font-size: 0.875rem;
+    font-weight: 600;
+    border: 2px solid var(--ep-ink);
+    text-decoration: none;
   }
 
-  #app {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+  .ep-skip-link:focus {
+    top: 1rem;
+  }
+
+  .ep-surface {
+    background-color: var(--ep-surface);
+    border: 1.5px solid var(--ep-border-strong);
+    box-shadow: var(--ep-shadow);
+  }
+
+  .ep-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    border: 1.5px solid var(--ep-border-strong);
+    background-color: var(--ep-surface);
+    color: var(--ep-ink);
+    font-family: var(--ep-font-sans);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color 120ms ease,
+      color 120ms ease,
+      transform 120ms ease;
+  }
+
+  .ep-btn:hover {
+    background-color: var(--ep-surface-muted);
+  }
+
+  .ep-btn:active {
+    transform: translate(1px, 1px);
+  }
+
+  .ep-btn-primary {
+    background-color: var(--ep-ink);
+    color: var(--ep-bg);
+  }
+
+  .ep-btn-primary:hover {
+    background-color: var(--ep-ink-muted);
+    color: var(--ep-bg);
+  }
+
+  .ep-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .ep-plate-img {
+    filter: grayscale(85%) contrast(1.06);
+    transition: filter 160ms ease;
+  }
+
+  .group:hover .ep-plate-img,
+  .group:focus-within .ep-plate-img {
+    filter: grayscale(0%) contrast(1.02);
   }
 }

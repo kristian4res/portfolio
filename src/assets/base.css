@@ -1,86 +1,93 @@
-/* color palette from <https://github.com/vuejs/theme> */
+/*
+ * E-Paper Design Tokens
+ * High-contrast warm paper (light) and matte charcoal (dark) palettes
+ * designed to exceed WCAG AAA text contrast ratios without external fonts.
+ */
 :root {
-  --vt-c-white: #ffffff;
-  --vt-c-white-soft: #f8f8f8;
-  --vt-c-white-mute: #f2f2f2;
+  color-scheme: light;
 
-  --vt-c-black: #181818;
-  --vt-c-black-soft: #222222;
-  --vt-c-black-mute: #282828;
+  --ep-bg: #f4f1ea;
+  --ep-surface: #faf8f3;
+  --ep-surface-muted: #e8e3d6;
+  --ep-ink: #161614;
+  --ep-ink-muted: #4a4842;
+  --ep-border: #bfb9aa;
+  --ep-border-strong: #161614;
+  --ep-shadow: 3px 3px 0 #161614;
 
-  --vt-c-indigo: #2c3e50;
-
-  --vt-c-divider-light-1: rgba(60, 60, 60, 0.29);
-  --vt-c-divider-light-2: rgba(60, 60, 60, 0.12);
-  --vt-c-divider-dark-1: rgba(84, 84, 84, 0.65);
-  --vt-c-divider-dark-2: rgba(84, 84, 84, 0.48);
-
-  --vt-c-text-light-1: var(--vt-c-indigo);
-  --vt-c-text-light-2: rgba(60, 60, 60, 0.66);
-  --vt-c-text-dark-1: var(--vt-c-white);
-  --vt-c-text-dark-2: rgba(235, 235, 235, 0.64);
-}
-
-/* semantic color variables for this project */
-:root {
-  --color-background: var(--vt-c-white);
-  --color-background-soft: var(--vt-c-white-soft);
-  --color-background-mute: var(--vt-c-white-mute);
-
-  --color-border: var(--vt-c-divider-light-2);
-  --color-border-hover: var(--vt-c-divider-light-1);
-
-  --color-heading: var(--vt-c-text-light-1);
-  --color-text: var(--vt-c-text-light-1);
-
-  --section-gap: 160px;
+  --ep-font-serif:
+    Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, 'Times New Roman',
+    serif;
+  --ep-font-sans:
+    system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell,
+    'Helvetica Neue', sans-serif;
+  --ep-font-mono:
+    ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --color-background: var(--vt-c-black);
-    --color-background-soft: var(--vt-c-black-soft);
-    --color-background-mute: var(--vt-c-black-mute);
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
 
-    --color-border: var(--vt-c-divider-dark-2);
-    --color-border-hover: var(--vt-c-divider-dark-1);
-
-    --color-heading: var(--vt-c-text-dark-1);
-    --color-text: var(--vt-c-text-dark-2);
+    --ep-bg: #161614;
+    --ep-surface: #1f1f1c;
+    --ep-surface-muted: #2c2b27;
+    --ep-ink: #edeae2;
+    --ep-ink-muted: #b8b3a6;
+    --ep-border: #48463e;
+    --ep-border-strong: #edeae2;
+    --ep-shadow: 3px 3px 0 #48463e;
   }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --ep-bg: #161614;
+  --ep-surface: #1f1f1c;
+  --ep-surface-muted: #2c2b27;
+  --ep-ink: #edeae2;
+  --ep-ink-muted: #b8b3a6;
+  --ep-border: #48463e;
+  --ep-border-strong: #edeae2;
+  --ep-shadow: 3px 3px 0 #48463e;
 }
 
 *,
 *::before,
 *::after {
   box-sizing: border-box;
-  margin: 0;
-  font-weight: normal;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--ep-bg);
+  color: var(--ep-ink);
 }
 
 body {
+  margin: 0;
   min-height: 100vh;
-  color: var(--color-text);
-  background: var(--color-background);
-  transition:
-    color 0.5s,
-    background-color 0.5s;
-  line-height: 1.6;
-  font-family:
-    Inter,
-    -apple-system,
-    BlinkMacSystemFont,
-    'Segoe UI',
-    Roboto,
-    Oxygen,
-    Ubuntu,
-    Cantarell,
-    'Fira Sans',
-    'Droid Sans',
-    'Helvetica Neue',
-    sans-serif;
-  font-size: 15px;
+  background-color: var(--ep-bg);
+  color: var(--ep-ink);
+  font-family: var(--ep-font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
