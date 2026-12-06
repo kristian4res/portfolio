@@ -3,20 +3,21 @@ import { describe, it, expect } from 'vitest'
 import PageSection from '../PageSection.vue'
 
 describe('PageSection.vue', () => {
-  it('matches snapshot', () => {
+  it('renders semantic section with h2 heading, optional id, and slot content', () => {
     const wrapper = mount(PageSection, {
-      global: {
-        stubs: {
-          Divider: { template: '<hr />' },
-        },
-      },
       props: {
         heading: 'Hello, world!',
+        sectionId: 'hello',
       },
       slots: {
         default: 'This is a test slot content',
       },
     })
-    expect(wrapper.html()).toMatchSnapshot()
+
+    const section = wrapper.find('section')
+    expect(section.exists()).toBe(true)
+    expect(section.attributes('id')).toBe('hello')
+    expect(wrapper.find('h2').text()).toBe('Hello, world!')
+    expect(wrapper.text()).toContain('This is a test slot content')
   })
 })

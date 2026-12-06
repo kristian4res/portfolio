@@ -5,12 +5,14 @@ defineProps<{
 </script>
 
 <template>
-  <div class=".dark flex flex-col justify-center gap-6">
-    <div class="flex flex-col justify-center items-center gap-4">
-      <h1 class="w-full font-bold text-4xl text-center lg:text-left">{{ title }}</h1>
-      <h3 class="w-full text-lg break-words text-center lg:text-left">
-        <slot />
-      </h3>
+  <div class="flex flex-col gap-3">
+    <h1 class="font-serif font-bold text-3xl sm:text-4xl tracking-tight text-[var(--ep-ink)]">
+      {{ title }}
+    </h1>
+    <div
+      class="text-base sm:text-lg leading-relaxed text-[var(--ep-ink-muted)] [&_b]:text-[var(--ep-ink)] [&_b]:font-semibold [&_strong]:text-[var(--ep-ink)] [&_strong]:font-semibold"
+    >
+      <slot />
     </div>
   </div>
 </template>
