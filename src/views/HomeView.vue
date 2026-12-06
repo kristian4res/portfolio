@@ -1,8 +1,10 @@
 <script setup lang="ts">
+import { ref } from 'vue'
 import PostCard from '@/components/PostCard.vue'
 import PageSection from '@/components/PageSection.vue'
 import ContentParagraph from '@/components/ContentParagraph.vue'
-import { Button, Carousel } from 'primevue'
+import EpaperPager from '@/components/EpaperPager.vue'
+import EpaperIcon from '@/components/icons/EpaperIcon.vue'
 
 const carouselItems = [
   {
@@ -88,73 +90,83 @@ const carouselItems = [
     buttonLink: 'https://github.com/kristian4res/noteworthy-io',
   },
 ]
+
+const contactLinks = [
+  {
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/kristian4res/',
+    icon: 'linkedin' as const,
+  },
+  {
+    label: 'GitHub',
+    href: 'https://www.github.com/kristian4res/',
+    icon: 'github' as const,
+  },
+  {
+    label: 'Blog',
+    href: 'https://a-developers-journal.hashnode.dev/?source=top_nav_blog_home',
+    icon: 'book' as const,
+  },
+]
+
+const activeIndex = ref(0)
+const itemLabels = carouselItems.map((item) => item.title)
 </script>
 
 <template>
-  <div class="w-full overflow-x-hidden">
-    <PageSection heading="Featured">
+  <div class="w-full flex flex-col gap-10">
+    <PageSection heading="Featured" section-id="featured">
       <ContentParagraph>Some projects I've worked on throughout my journey</ContentParagraph>
-      <Carousel
-        :value="carouselItems"
-        :numVisible="1"
-        :numScroll="1"
-        :circular="true"
-        :showNavigators="true"
-        :showIndicators="true"
-        class="w-full"
-        container-class="w-full"
+      <EpaperPager
+        v-model="activeIndex"
+        :total="carouselItems.length"
+        region-label="Featured projects"
+        :item-labels="itemLabels"
       >
-        <template #item="slotProps">
-          <div class="w-full min-w-0 px-2 sm:px-4">
+        <div class="grid">
+          <div
+            v-for="(item, index) in carouselItems"
+            :key="item.id"
+            data-pager-slide
+            class="col-start-1 row-start-1"
+            :class="index === activeIndex ? 'z-10' : 'invisible pointer-events-none'"
+            :aria-hidden="index !== activeIndex ? 'true' : undefined"
+            :inert="index !== activeIndex"
+          >
             <PostCard
-              :key="slotProps.data.id"
-              class="w-full"
-              :coverImage="slotProps.data.coverImage"
-              :coverImageAlt="slotProps.data.coverImageAlt"
-              :postTitle="slotProps.data.title"
-              :buttonLink="slotProps.data.buttonLink"
+              :cover-image="item.coverImage"
+              :cover-image-alt="item.coverImageAlt"
+              :post-title="item.title"
+              :button-link="item.buttonLink"
+              :show-image="index === activeIndex"
             >
-              {{ slotProps.data.content }}
+              {{ item.content }}
             </PostCard>
           </div>
-        </template>
-      </Carousel>
+        </div>
+      </EpaperPager>
     </PageSection>
-    <PageSection heading="Contact">
+
+    <PageSection heading="Contact" section-id="contact">
       <ContentParagraph>
         If you'd like to get in touch with me, feel free to reach out to me via my LinkedIn or my
         blog. I'm always open to new challenges and opportunities!
       </ContentParagraph>
-      <div class="flex flex-col gap-4 mt-4">
-        <div class="flex flex-col sm:flex-row justify-evenly gap-2 sm:gap-4">
-          <Button
-            as="a"
-            label="LinkedIn"
-            href="https://www.linkedin.com/in/kristian4res/"
-            target="_blank"
-            rel="noopener"
-            icon="pi pi-linkedin"
-            class="w-full sm:w-auto"
-          />
-          <Button
-            as="a"
-            label="GitHub"
-            href="https://www.github.com/kristian4res/"
-            target="_blank"
-            rel="noopener"
-            icon="pi pi-github"
-            class="w-full sm:w-auto"
-          />
-          <Button
-            as="a"
-            label="Blog"
-            href="https://a-developers-journal.hashnode.dev/?source=top_nav_blog_home"
-            target="_blank"
-            rel="noopener"
-            icon="pi pi-book"
-            class="w-full sm:w-auto"
-          />
-        </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+        <a
+          v-for="link in contactLinks"
+          :key="link.label"
+          :href="link.href"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ep-btn w-full justify-between"
+        >
+          <span class="inline-flex items-center gap-2">
+            <EpaperIcon :name="link.icon" />
+            <span>{{ link.label }}</span>
+          </span>
+          <EpaperIcon name="external" />
+        </a>
       </div>
     </PageSection>
   </div>
