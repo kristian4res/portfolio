@@ -3,12 +3,14 @@ import { describe, it, expect } from 'vitest'
 import ContentParagraph from '../ContentParagraph.vue'
 
 describe('ContentParagraph.vue', () => {
-  it('renders correctly and matches snapshot', () => {
+  it('renders slot text inside a paragraph', () => {
     const wrapper = mount(ContentParagraph, {
       slots: {
         default: 'Hello, world! This is a test.',
       },
     })
-    expect(wrapper.html()).toMatchSnapshot()
+    const p = wrapper.find('p')
+    expect(p.exists()).toBe(true)
+    expect(p.text()).toBe('Hello, world! This is a test.')
   })
 })

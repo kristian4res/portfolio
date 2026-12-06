@@ -1,3 +1,0 @@
-// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
-
-exports[`PostCard.vue > matches snapshot 1`] = `"<div class="w-full overflow-hidden flex flex-col justify-between" buttontext="Google it!"></div>"`;
