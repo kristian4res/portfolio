@@ -28,10 +28,6 @@ function getSystemTheme(): ThemeMode {
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
 }
 
-/**
- * Manages the e-paper light/dark theme with system preference fallback
- * and safe localStorage persistence.
- */
 export function useTheme() {
   const theme = ref<ThemeMode>('light')
   let mediaQuery: MediaQueryList | null = null
@@ -44,15 +40,19 @@ export function useTheme() {
   }
 
   function handleSystemChange(event: MediaQueryListEvent): void {
-    if (readStoredTheme() === null) {
+    const hasManualOverride = readStoredTheme() !== null
+    if (!hasManualOverride) {
       applyTheme(event.matches ? 'dark' : 'light')
     }
   }
 
-  function toggleTheme(): void {
-    const nextTheme: ThemeMode = theme.value === 'dark' ? 'light' : 'dark'
+  function setTheme(nextTheme: ThemeMode): void {
     writeStoredTheme(nextTheme)
     applyTheme(nextTheme)
+  }
+
+  function toggleTheme(): void {
+    setTheme(theme.value === 'dark' ? 'light' : 'dark')
   }
 
   onMounted(() => {
@@ -71,6 +71,7 @@ export function useTheme() {
 
   return {
     theme,
+    setTheme,
     toggleTheme,
   }
 }

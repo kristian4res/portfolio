@@ -1,5 +1,7 @@
 <template>
-  <p class="text-base sm:text-lg leading-relaxed text-[var(--ep-ink-muted)] max-w-[65ch] m-0">
+  <p
+    class="text-[length:var(--text-sm)] leading-relaxed text-[var(--color-ink-muted)] max-w-[60ch] m-0"
+  >
     <slot></slot>
   </p>
 </template>

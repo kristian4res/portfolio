@@ -1,56 +1,53 @@
-/*
- * E-Paper Design Tokens
- * High-contrast warm paper (light) and matte charcoal (dark) palettes
- * designed to exceed WCAG AAA text contrast ratios without external fonts.
- */
 :root {
   color-scheme: light;
 
-  --ep-bg: #f4f1ea;
-  --ep-surface: #faf8f3;
-  --ep-surface-muted: #e8e3d6;
-  --ep-ink: #161614;
-  --ep-ink-muted: #4a4842;
-  --ep-border: #bfb9aa;
-  --ep-border-strong: #161614;
-  --ep-shadow: 3px 3px 0 #161614;
+  --color-bg: #fafafa;
+  --color-surface-active: #efefef;
+  --color-toggle-track: #ececec;
+  --color-toggle-active: #ffffff;
+  --color-ink: #111111;
+  --color-ink-muted: #525252;
+  --color-ink-faint: #737373;
 
-  --ep-font-serif:
-    Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, 'Times New Roman',
-    serif;
-  --ep-font-sans:
-    system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell,
-    'Helvetica Neue', sans-serif;
-  --ep-font-mono:
-    ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+  --font-sans:
+    system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI Variable', 'Segoe UI', 'Helvetica Neue',
+    Arial, sans-serif;
+
+  --text-xs: clamp(0.8125rem, 0.78rem + 0.15vw, 0.9375rem);
+  --text-sm: clamp(0.9375rem, 0.87rem + 0.25vw, 1.0625rem);
+  --text-base: clamp(1rem, 0.92rem + 0.35vw, 1.1875rem);
+  --text-h1: clamp(2.25rem, 1.7rem + 2vw, 3.5rem);
+  --text-h2: clamp(1.375rem, 1.2rem + 0.7vw, 1.875rem);
+  --text-h3: clamp(1.375rem, 1.18rem + 0.8vw, 2rem);
+
+  --space-section: clamp(2.75rem, 2rem + 3vw, 5rem);
+  --portrait-size: clamp(7rem, 5.5rem + 5vw, 11rem);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     color-scheme: dark;
 
-    --ep-bg: #161614;
-    --ep-surface: #1f1f1c;
-    --ep-surface-muted: #2c2b27;
-    --ep-ink: #edeae2;
-    --ep-ink-muted: #b8b3a6;
-    --ep-border: #48463e;
-    --ep-border-strong: #edeae2;
-    --ep-shadow: 3px 3px 0 #48463e;
+    --color-bg: #111111;
+    --color-surface-active: #1c1c1c;
+    --color-toggle-track: #1f1f1f;
+    --color-toggle-active: #333333;
+    --color-ink: #f2f2f2;
+    --color-ink-muted: #a3a3a3;
+    --color-ink-faint: #7a7a7a;
   }
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
 
-  --ep-bg: #161614;
-  --ep-surface: #1f1f1c;
-  --ep-surface-muted: #2c2b27;
-  --ep-ink: #edeae2;
-  --ep-ink-muted: #b8b3a6;
-  --ep-border: #48463e;
-  --ep-border-strong: #edeae2;
-  --ep-shadow: 3px 3px 0 #48463e;
+  --color-bg: #111111;
+  --color-surface-active: #1c1c1c;
+  --color-toggle-track: #1f1f1f;
+  --color-toggle-active: #333333;
+  --color-ink: #f2f2f2;
+  --color-ink-muted: #a3a3a3;
+  --color-ink-faint: #7a7a7a;
 }
 
 *,
@@ -60,18 +57,19 @@
 }
 
 html {
+  font-size: 100%;
   scroll-behavior: smooth;
-  background-color: var(--ep-bg);
-  color: var(--ep-ink);
+  background-color: var(--color-bg);
+  color: var(--color-ink);
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  background-color: var(--ep-bg);
-  color: var(--ep-ink);
-  font-family: var(--ep-font-sans);
-  font-size: 1rem;
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
   line-height: 1.65;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
