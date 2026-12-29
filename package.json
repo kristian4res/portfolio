@@ -13,7 +13,7 @@
     "lint": "eslint . --fix",
     "lint:check": "eslint .",
     "format": "prettier --write src/",
-    "verify": "bun run type-check && bun run lint:check && bun run test:unit -- --run && bun run build-only"
+    "verify": "bun run type-check && bun run lint:check && bun run build-only && bun run test:unit -- --run"
   },
   "dependencies": {
     "autoprefixer": "^10.5.0",
