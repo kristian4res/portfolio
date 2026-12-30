@@ -4,9 +4,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        serif: ['var(--ep-font-serif)'],
-        sans: ['var(--ep-font-sans)'],
-        mono: ['var(--ep-font-mono)'],
+        sans: ['var(--font-sans)'],
       },
     },
   },

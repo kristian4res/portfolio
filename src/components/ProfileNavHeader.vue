@@ -4,27 +4,25 @@ import profilePic from '@/assets/profile-pic.jpg'
 </script>
 
 <template>
-  <header class="ep-surface group p-5 sm:p-7">
-    <div
-      class="flex flex-col sm:flex-row items-center sm:items-start gap-6 text-center sm:text-left"
-    >
-      <img
-        alt="Profile picture of Kristian Torres"
-        class="ep-plate-img block w-32 h-32 sm:w-36 sm:h-36 shrink-0 object-cover border-[1.5px] border-[var(--ep-border-strong)] bg-[var(--ep-surface-muted)]"
-        :src="profilePic"
-        width="144"
-        height="144"
-        decoding="async"
-      />
-      <div class="min-w-0 flex-1">
-        <ProfileCard title="Kristian Torres">
-          <p>
-            <b>Software engineer. Problem solver. Always learning.</b><br />
-            I build full-stack applications, work with cloud infrastructure, apply DevSecOps
-            principles, and genuinely enjoy the process.
-          </p>
-        </ProfileCard>
-      </div>
+  <header
+    class="flex flex-col sm:flex-row items-start sm:items-center gap-[clamp(1.5rem,3vw,2.5rem)]"
+  >
+    <img
+      alt="Profile picture of Kristian Torres"
+      class="block w-[var(--portrait-size)] h-[var(--portrait-size)] aspect-square shrink-0 rounded-sm object-cover object-center bg-[var(--color-surface-active)]"
+      :src="profilePic"
+      width="176"
+      height="176"
+      decoding="async"
+    />
+    <div class="min-w-0 max-w-[58ch]">
+      <ProfileCard title="Kristian Torres">
+        <p>
+          <b>Software engineer.</b><br />
+          I build full-stack applications, work with cloud infrastructure, apply DevSecOps
+          principles, and genuinely enjoy the process.
+        </p>
+      </ProfileCard>
     </div>
   </header>
 </template>

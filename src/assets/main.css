@@ -5,7 +5,7 @@
 
 @layer base {
   :focus-visible {
-    outline: 2px solid var(--ep-ink);
+    outline: 2px solid var(--color-ink);
     outline-offset: 3px;
   }
 
@@ -15,83 +15,36 @@
 }
 
 @layer components {
-  .ep-skip-link {
+  .skip-link {
     position: absolute;
     left: 1rem;
     top: -100%;
     z-index: 50;
     padding: 0.625rem 1rem;
-    background-color: var(--ep-ink);
-    color: var(--ep-bg);
-    font-family: var(--ep-font-mono);
+    background-color: var(--color-ink);
+    color: var(--color-bg);
     font-size: 0.875rem;
     font-weight: 600;
-    border: 2px solid var(--ep-ink);
+    border-radius: 0.25rem;
     text-decoration: none;
   }
 
-  .ep-skip-link:focus {
+  .skip-link:focus {
     top: 1rem;
   }
 
-  .ep-surface {
-    background-color: var(--ep-surface);
-    border: 1.5px solid var(--ep-border-strong);
-    box-shadow: var(--ep-shadow);
-  }
-
-  .ep-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    min-height: 44px;
-    padding: 0.5rem 1rem;
-    border: 1.5px solid var(--ep-border-strong);
-    background-color: var(--ep-surface);
-    color: var(--ep-ink);
-    font-family: var(--ep-font-sans);
-    font-size: 0.9375rem;
-    font-weight: 600;
-    text-decoration: none;
-    cursor: pointer;
+  .text-link {
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
     transition:
-      background-color 120ms ease,
-      color 120ms ease,
-      transform 120ms ease;
+      opacity 120ms ease,
+      text-decoration-thickness 120ms ease;
   }
 
-  .ep-btn:hover {
-    background-color: var(--ep-surface-muted);
-  }
-
-  .ep-btn:active {
-    transform: translate(1px, 1px);
-  }
-
-  .ep-btn-primary {
-    background-color: var(--ep-ink);
-    color: var(--ep-bg);
-  }
-
-  .ep-btn-primary:hover {
-    background-color: var(--ep-ink-muted);
-    color: var(--ep-bg);
-  }
-
-  .ep-btn:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-    transform: none;
-  }
-
-  .ep-plate-img {
-    filter: grayscale(85%) contrast(1.06);
-    transition: filter 160ms ease;
-  }
-
-  .group:hover .ep-plate-img,
-  .group:focus-within .ep-plate-img {
-    filter: grayscale(0%) contrast(1.02);
+  .text-link:hover {
+    text-decoration-thickness: 2px;
+    opacity: 0.78;
   }
 }

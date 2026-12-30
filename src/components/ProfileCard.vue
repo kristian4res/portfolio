@@ -6,11 +6,13 @@ defineProps<{
 
 <template>
   <div class="flex flex-col gap-3">
-    <h1 class="font-serif font-bold text-3xl sm:text-4xl tracking-tight text-[var(--ep-ink)]">
+    <h1
+      class="text-[length:var(--text-h1)] font-semibold tracking-tight leading-[1.08] text-[var(--color-ink)]"
+    >
       {{ title }}
     </h1>
     <div
-      class="text-base sm:text-lg leading-relaxed text-[var(--ep-ink-muted)] [&_b]:text-[var(--ep-ink)] [&_b]:font-semibold [&_strong]:text-[var(--ep-ink)] [&_strong]:font-semibold"
+      class="text-[length:var(--text-base)] leading-[1.65] text-[var(--color-ink-muted)] [&_b]:text-[var(--color-ink)] [&_b]:font-semibold [&_strong]:text-[var(--color-ink)] [&_strong]:font-semibold"
     >
       <slot />
     </div>
